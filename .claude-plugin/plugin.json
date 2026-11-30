@@ -1,0 +1,22 @@
+{
+  "name": "calendly-mcp",
+  "displayName": "Calendly",
+  "version": "0.0.0",
+  "description": "MCP server for Calendly — calendly meetings, invitees, event types, availability, single-use links, cancellations and no-shows",
+  "author": {
+    "name": "Chris Hall"
+  },
+  "homepage": "https://github.com/chrischall/calendly-mcp",
+  "repository": "https://github.com/chrischall/calendly-mcp",
+  "license": "MIT",
+  "keywords": [
+    "calendly",
+    "scheduling",
+    "meetings",
+    "calendar",
+    "availability",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "calendly": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@chrischall/calendly-mcp"
+      ],
+      "env": {
+        "CALENDLY_API_TOKEN": "${CALENDLY_API_TOKEN}",
+        "MCP_USER_TZ": "${MCP_USER_TZ}"
+      }
+    }
+  }
+}

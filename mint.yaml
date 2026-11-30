@@ -1,0 +1,36 @@
+version: 1
+name: Calendly
+slug: calendly
+summary: >-
+  Your Calendly meetings, invitees, event types and availability — plus
+  single-use booking links, cancellations and no-show marks (each confirmed first)
+examples:
+  - prompt: What Calendly meetings do I have this week, and who booked them?
+    note: Lists upcoming scheduled events, then each one's invitees
+  - prompt: Give me a one-time booking link for my 30 minute meeting
+    note: Creates a single-use scheduling link after you confirm
+  - prompt: When am I free on Thursday afternoon?
+    note: Reads busy times across Calendly and connected calendars
+identity:
+  # The token belongs to the person signing in: each connector user brings
+  # their own, and never acts as another account.
+  perUserChild: true
+auth:
+  fields:
+    - name: CALENDLY_API_TOKEN
+      label: Calendly Personal Access Token
+      type: password
+      required: true
+      help: >-
+        Create one at https://calendly.com/integrations/api_webhooks
+        (Personal access tokens → Generate new token)
+env:
+  - name: MCP_USER_TZ
+    required: false
+    help: >-
+      IANA time zone for meeting times in brief summaries (default: the
+      Calendly profile's time zone)
+egress:
+  allow:
+    # The only host the server process fetches.
+    - api.calendly.com

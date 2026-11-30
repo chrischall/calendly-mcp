@@ -1,0 +1,35 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "calendly-mcp",
+  "owner": {
+    "name": "Chris Hall"
+  },
+  "metadata": {
+    "description": "MCP server for Calendly — calendly meetings, invitees, event types, availability, single-use links, cancellations and no-shows",
+    "version": "0.0.0"
+  },
+  "plugins": [
+    {
+      "name": "calendly-mcp",
+      "displayName": "Calendly",
+      "source": "./",
+      "description": "Calendly meetings, invitees, event types, availability, single-use links, cancellations and no-shows",
+      "version": "0.0.0",
+      "author": {
+        "name": "Chris Hall"
+      },
+      "homepage": "https://github.com/chrischall/calendly-mcp",
+      "repository": "https://github.com/chrischall/calendly-mcp",
+      "license": "MIT",
+      "keywords": [
+        "calendly",
+        "scheduling",
+        "meetings",
+        "calendar",
+        "availability",
+        "mcp"
+      ],
+      "category": "productivity"
+    }
+  ]
+}

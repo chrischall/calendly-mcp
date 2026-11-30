@@ -1,0 +1,129 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/dxt/main/dist/mcpb-manifest.schema.json",
+  "manifest_version": "0.3",
+  "name": "calendly-mcp",
+  "display_name": "Calendly",
+  "version": "0.0.0",
+  "description": "Calendly meetings, invitees, event types, availability, single-use links, cancellations and no-shows",
+  "author": {
+    "name": "Chris Hall",
+    "url": "https://github.com/chrischall"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chrischall/calendly-mcp"
+  },
+  "homepage": "https://github.com/chrischall/calendly-mcp",
+  "support": "https://github.com/chrischall/calendly-mcp/issues",
+  "license": "MIT",
+  "keywords": [
+    "calendly",
+    "scheduling",
+    "meetings",
+    "calendar",
+    "availability",
+    "mcp"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "dist/bundle.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/bundle.js"
+      ],
+      "env": {
+        "CALENDLY_API_TOKEN": "${user_config.calendly_api_token}",
+        "MCP_USER_TZ": "${user_config.mcp_user_tz}"
+      }
+    }
+  },
+  "user_config": {
+    "calendly_api_token": {
+      "type": "string",
+      "title": "Calendly Personal Access Token",
+      "description": "Create one at calendly.com/integrations/api_webhooks → Personal access tokens",
+      "required": true,
+      "sensitive": true
+    },
+    "mcp_user_tz": {
+      "type": "string",
+      "title": "Time zone (optional)",
+      "description": "IANA zone for meeting times in brief summaries, e.g. America/New_York (default: your Calendly profile's zone)",
+      "required": false,
+      "sensitive": false
+    }
+  },
+  "tools": [
+    {
+      "name": "calendly_get_me",
+      "description": "Who the connection is signed in as, with your booking page URL"
+    },
+    {
+      "name": "calendly_list_events",
+      "description": "List your scheduled meetings (upcoming by default)"
+    },
+    {
+      "name": "calendly_get_event",
+      "description": "Get one scheduled meeting"
+    },
+    {
+      "name": "calendly_list_invitees",
+      "description": "Who booked a meeting, with their answers"
+    },
+    {
+      "name": "calendly_get_invitee",
+      "description": "Get one invitee of a meeting"
+    },
+    {
+      "name": "calendly_list_event_types",
+      "description": "List your event types (bookable meeting kinds)"
+    },
+    {
+      "name": "calendly_get_event_type",
+      "description": "Get one event type"
+    },
+    {
+      "name": "calendly_get_available_times",
+      "description": "Open slots on an event type (≤7 days)"
+    },
+    {
+      "name": "calendly_get_busy_times",
+      "description": "Your busy times (≤7 days)"
+    },
+    {
+      "name": "calendly_list_availability_schedules",
+      "description": "Your working-hours schedules"
+    },
+    {
+      "name": "calendly_create_scheduling_link",
+      "description": "Create a single-use booking link (asks to confirm first)"
+    },
+    {
+      "name": "calendly_cancel_event",
+      "description": "Cancel a meeting and notify invitees (asks to confirm first)"
+    },
+    {
+      "name": "calendly_mark_no_show",
+      "description": "Mark an invitee as a no-show (asks to confirm first)"
+    },
+    {
+      "name": "calendly_unmark_no_show",
+      "description": "Undo a no-show mark (asks to confirm first)"
+    },
+    {
+      "name": "calendly_healthcheck",
+      "description": "Checks CALENDLY_API_TOKEN is set and that api.calendly.com accepts it; reports which hop broke. Read-only; never returns the token."
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=22.5.0"
+    }
+  }
+}
